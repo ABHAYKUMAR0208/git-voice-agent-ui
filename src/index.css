@@ -1,0 +1,150 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Dark / Light root vars ── */
+:root {
+  --bg: #0d0e12;
+  --card: #13141a;
+  --card-border: rgba(255,255,255,0.06);
+  --text: #ffffff;
+  --muted: #9ca3af;
+  --brand: #f5a623;
+  --brand-light: #fbbf48;
+}
+html.light {
+  --bg: #f5f6fa;
+  --card: #ffffff;
+  --card-border: rgba(0,0,0,0.08);
+  --text: #1a1d2e;
+  --muted: #6b7280;
+  --brand: #f5a623;
+  --brand-light: #d4831a;
+}
+
+/* ── Noise Overlay ── */
+.noise-overlay {
+  position: fixed;
+  top: 0; left: 0; width: 100vw; height: 100vh;
+  pointer-events: none;
+  z-index: 50;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+/* ── Grid Background ── */
+.grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(245,166,35,0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(245,166,35,0.04) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+html.light .grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(0,0,0,0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0,0,0,0.04) 1px, transparent 1px);
+}
+
+/* ── Gradient Text Gold ── */
+.gradient-text-gold {
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  background-image: linear-gradient(to right, #f5a623, #fbbf48);
+}
+
+/* ── Radial Glows ── */
+.radial-glow-top {
+  background: radial-gradient(circle at 50% 0%, rgba(245,166,35,0.07) 0%, transparent 50%);
+}
+.radial-glow-center {
+  background: radial-gradient(circle at 50% 50%, rgba(245,166,35,0.04) 0%, transparent 60%);
+}
+
+/* ── Hero Waveform ── */
+.waveform-bar {
+  animation: waveform ease-in-out infinite alternate;
+}
+@keyframes waveform {
+  0%   { transform: scaleY(0.3); }
+  100% { transform: scaleY(1); }
+}
+
+/* ── FAQ Details ── */
+details > summary { list-style: none; }
+details > summary::-webkit-details-marker { display: none; }
+
+/* ── Status Pill ── */
+.status-pill { transition: all 0.2s; }
+.status-pill.connected  { background: rgba(34,197,94,0.1); border-color: rgba(34,197,94,0.2); color: #4ade80; }
+.status-pill.connecting { background: rgba(245,166,35,0.1);  border-color: rgba(245,166,35,0.2);  color: #fbbf48; }
+.status-pill.error      { background: rgba(239,68,68,0.1);  border-color: rgba(239,68,68,0.2);  color: #f87171; }
+
+.status-dot { transition: background 0.2s; }
+.connected  .status-dot { background: #4ade80; animation: pulse-green 1.5s infinite; }
+.connecting .status-dot { background: #fbbf48; animation: pulse-amber 1s infinite; }
+.error      .status-dot { background: #f87171; }
+
+@keyframes pulse-green { 0%,100%{opacity:1} 50%{opacity:0.4} }
+@keyframes pulse-amber { 0%,100%{opacity:1} 50%{opacity:0.4} }
+
+/* ── Demo Visualizer Bars ── */
+.viz-bar-demo {
+  width: 4px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 2px;
+  transition: height 0.05s ease, background 0.2s;
+  min-height: 4px;
+}
+html.light .viz-bar-demo { background: rgba(0,0,0,0.1); }
+.viz-bar-demo.mic-active   { background: #3b82f6; }
+.viz-bar-demo.agent-active { background: #f5a623; }
+
+/* ── Muted Mic Button ── */
+.btn-mic-muted { background-color: #ef4444 !important; color: white !important; }
+
+/* ── Log Console ── */
+.log-console { font-family: "SF Mono","Fira Code",monospace; font-size: 11px; line-height: 1.7; }
+.log-line         { color: #6b7280; }
+.log-line.info    { color: #9ca3af; }
+.log-line.success { color: #4ade80; }
+.log-line.warn    { color: #fbbf48; }
+.log-line.error   { color: #f87171; }
+
+/* ── Dark Mode Toggle Transition ── */
+html { transition: background-color 0.3s ease, color 0.3s ease; }
+
+/* ── Light Mode Text Overrides ── */
+html.light body { background-color: #f5f6fa; color: #1a1d2e; }
+html.light .text-white { color: #1a1d2e; }
+html.light .text-gray-400 { color: #6b7280; }
+html.light .text-gray-500 { color: #9ca3af; }
+html.light .text-gray-600 { color: #6b7280; }
+html.light .bg-dark { background-color: #f5f6fa; }
+html.light .bg-card { background-color: #ffffff; }
+html.light .border-white\/5 { border-color: rgba(0,0,0,0.06); }
+html.light .border-white\/10 { border-color: rgba(0,0,0,0.1); }
+html.light .bg-white\/5 { background-color: rgba(0,0,0,0.04); }
+html.light .bg-white\/10 { background-color: rgba(0,0,0,0.07); }
+html.light .bg-dark\/50 { background-color: rgba(245,246,250,0.8); }
+html.light .bg-dark\/95 { background-color: rgba(245,246,250,0.97); }
+html.light .text-gray-200 { color: #374151; }
+
+/* ── HowItWorks light mode overrides ── */
+html.light #how-it-works {
+  background-color: #f5f6fa;
+  border-color: rgba(0,0,0,0.07);
+}
+html.light #how-it-works .text-white\/\[0\.06\] {
+  color: rgba(0,0,0,0.07);
+}
+html.light .hiw-flowbar {
+  background-color: #ffffff;
+  border-color: rgba(0,0,0,0.08);
+}
+html.light .hiw-flowbar .text-gray-400 {
+  color: rgba(15,23,42,0.55);
+}
+html.light .hiw-flowbar .text-gray-600 {
+  color: rgba(15,23,42,0.35);
+}
